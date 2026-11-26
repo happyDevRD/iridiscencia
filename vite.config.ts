@@ -68,6 +68,10 @@ export default defineConfig({
         target: process.env.SELECTION_API_TARGET ?? "http://localhost:8181",
         rewrite: (p) => p.replace(/^\/api\/seleccion/, "/api/public/selection"),
       },
+      "/api/entrega": {
+        target: process.env.SELECTION_API_TARGET ?? "http://localhost:8181",
+        rewrite: (p) => p.replace(/^\/api\/entrega/, "/api/public/delivery"),
+      },
     },
   },
 });

@@ -1,16 +1,25 @@
 import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
-import { ApiError, login } from "./api";
+import { ApiError, login as selectionLogin } from "./api";
 
-/** Entrada de respaldo al portal: usuario + contraseña de 6 dígitos (el enlace del WhatsApp entra solo). */
+/**
+ * Entrada de respaldo al portal: usuario + contraseña de 6 dígitos (el enlace del WhatsApp entra solo).
+ * La usan la selección (por defecto) y la entrega de fotos (con su título, texto y llamada).
+ */
 export default function LoginScreen({
   initialUsername,
   notice,
   onLogin,
+  title = "Elige tus fotos",
+  intro = "Toca el botón «Elegir mis fotos» del WhatsApp que te enviamos y entrarás directo. Si no lo tienes a mano, entra con tu usuario y la contraseña de 6 dígitos que te dio el estudio.",
+  login = selectionLogin,
 }: {
   initialUsername: string;
   notice?: string;
   onLogin: (username: string) => void;
+  title?: string;
+  intro?: string;
+  login?: (username: string, password: string) => Promise<{ username: string }>;
 }) {
   const [username, setUsername] = useState(initialUsername);
   const [password, setPassword] = useState("");
@@ -43,11 +52,8 @@ export default function LoginScreen({
   return (
     <div className="mx-auto w-full max-w-sm px-5 pb-16 pt-12 sm:pt-20">
       <p className="text-muted-foreground">Portal de clientes</p>
-      <h1 className="mt-2 font-display text-5xl leading-none">Elige tus fotos</h1>
-      <p className="mt-4 leading-relaxed text-muted-foreground">
-        Toca el botón «Elegir mis fotos» del WhatsApp que te enviamos y entrarás directo. Si no lo
-        tienes a mano, entra con tu usuario y la contraseña de 6 dígitos que te dio el estudio.
-      </p>
+      <h1 className="mt-2 font-display text-5xl leading-none">{title}</h1>
+      <p className="mt-4 leading-relaxed text-muted-foreground">{intro}</p>
 
       {notice && (
         <p className="mt-6 rounded-[8px] border border-border bg-card px-4 py-3 text-sm" role="status">
